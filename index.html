@@ -5,19 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Marmitaria Da Re</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #1a1a1a; color: #f1f1f1; padding: 15px; margin: 0; }
-        .container { max-width: 450px; margin: auto; background: #262626; padding: 15px; border-radius: 15px; border: 2px solid #d4af37; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
-        .header { text-align: center; margin-bottom: 15px; }
-        .header img { border-radius: 50%; border: 2px solid #d4af37; max-width: 80px; height: 80px; object-fit: cover; }
-        h2, h3 { color: #d4af37; text-align: center; margin: 10px 0; }
-        input, select, textarea { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #444; background: #fff; color: #000; box-sizing: border-box; font-size: 16px; }
-        .checkbox-group { background: #333; padding: 10px; border-radius: 8px; margin: 10px 0; border: 1px solid #444; }
-        .item-check { display: block; margin: 12px 0; cursor: pointer; color: #fff; font-size: 15px; }
-        .qtd-container { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 20px 0; }
-        .btn-qtd { background: #d4af37; border: none; width: 45px; height: 45px; border-radius: 50%; font-size: 24px; font-weight: bold; cursor: pointer; color: #1a1a1a; }
-        .btn-adicionar { background-color: #d4af37; color: #1a1a1a; font-weight: bold; width: 100%; padding: 15px; border-radius: 8px; border: none; cursor: pointer; font-size: 16px; text-transform: uppercase; }
-        .btn-enviar { background-color: #25d366; color: white; font-weight: bold; width: 100%; padding: 18px; border-radius: 8px; border: none; cursor: pointer; margin-top: 20px; font-size: 18px; box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
-        #carrinho { background: #111; border: 1px dashed #d4af37; padding: 12px; margin-top: 20px; border-radius: 8px; display: none; }
+        /* Estilos Gerais */
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #1a1a1a; color: #f1f1f1; padding: 15px; margin: 0; }
+        .container { max-width: 450px; margin: auto; background: #262626; padding: 15px; border-radius: 15px; border: 2px solid #d4af37; box-shadow: 0 4px 15px rgba(0,0,0,0.6); }
+        
+        /* Cabeçalho */
+        .header { text-align: center; margin-bottom: 20px; }
+        .header img { border-radius: 50%; border: 2px solid #d4af37; max-width: 90px; height: 90px; object-fit: cover; background: #000; }
+        h2, h3 { color: #d4af37; text-align: center; margin: 10px 0; text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* Inputs e Formulários */
+        label { display: block; margin-top: 10px; font-size: 14px; color: #d4af37; font-weight: bold; }
+        input[type="text"], select, textarea { width: 100%; padding: 12px; margin: 5px 0 15px 0; border-radius: 8px; border: 1px solid #444; background: #fff; color: #000; box-sizing: border-box; font-size: 16px; }
+        
+        /* CORREÇÃO DOS ACOMPANHAMENTOS: ALINHAMENTO LADO A LADO */
+        .checkbox-group { background: #333; padding: 15px; border-radius: 10px; margin: 10px 0; border: 1px solid #444; }
+        .item-check { 
+            display: flex; 
+            align-items: center; 
+            margin: 12px 0; 
+            cursor: pointer; 
+            color: #fff; 
+            font-size: 16px;
+        }
+        .item-check input { 
+            width: 22px; 
+            height: 22px; 
+            margin-right: 15px; 
+            cursor: pointer; 
+            accent-color: #d4af37; /* Cor do check dourada */
+        }
+
+        /* Botões de Quantidade */
+        .qtd-container { display: flex; align-items: center; justify-content: center; gap: 25px; margin: 25px 0; }
+        .btn-qtd { background: #d4af37; border: none; width: 45px; height: 45px; border-radius: 50%; font-size: 24px; font-weight: bold; cursor: pointer; color: #1a1a1a; display: flex; align-items: center; justify-content: center; }
+        
+        /* Botões de Ação */
+        .btn-adicionar { background-color: #d4af37; color: #1a1a1a; font-weight: bold; width: 100%; padding: 16px; border-radius: 8px; border: none; cursor: pointer; font-size: 16px; text-transform: uppercase; transition: 0.3s; }
+        .btn-adicionar:active { transform: scale(0.98); }
+        
+        .btn-enviar { background-color: #25d366; color: white; font-weight: bold; width: 100%; padding: 18px; border-radius: 8px; border: none; cursor: pointer; margin-top: 25px; font-size: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        
+        /* Carrinho */
+        #carrinho { background: #111; border: 1px dashed #d4af37; padding: 15px; margin-top: 20px; border-radius: 8px; display: none; }
         .disabled-section { opacity: 0.2; pointer-events: none; }
     </style>
 </head>
@@ -29,24 +59,25 @@
         <h2>MARMITARIA DA RE</h2>
     </div>
     
-    <label>Nome:</label>
-    <input type="text" id="nome" placeholder="Digite seu nome">
+    <label>NOME DO CLIENTE:</label>
+    <input type="text" id="nome" placeholder="Seu nome">
     
-    <label>Endereço:</label>
+    <label>ENDEREÇO DE ENTREGA:</label>
     <input type="text" id="endereco" placeholder="Rua, número e bairro">
 
     <hr style="border: 0.5px solid #d4af37; margin: 20px 0;">
 
-    <h3>MONTAR REFEIÇÃO</h3>
+    <h3>MENU DE HOJE</h3>
     <select id="tipoPrato" onchange="window.ajustarInterface()">
-        <option value="Personalizada">Marmita Personalizada</option>
+        <option value="Personalizada">Marmita Personalizada (Monte a sua)</option>
         <option value="Escondidinho de Carne Moida">Escondidinho de Carne Moida</option>
         <option value="Escondidinho de Frango">Escondidinho de Frango</option>
     </select>
 
     <div id="secaoOpcoes">
+        <label>PROTEÍNA:</label>
         <select id="proteina">
-            <option value="">Escolha a Proteína...</option>
+            <option value="">Selecione...</option>
             <option>Frango Desfiado</option>
             <option>Frango Trinchado</option>
             <option>File Trinchado</option>
@@ -56,8 +87,9 @@
             <option>File de Tilapia</option>
         </select>
 
+        <label>CARBOIDRATO:</label>
         <select id="carboidrato">
-            <option value="">Escolha o Carboidrato...</option>
+            <option value="">Selecione...</option>
             <option>Arroz Branco</option>
             <option>Arroz Integral</option>
             <option>Arroz com Brocolis e Cenoura</option>
@@ -65,7 +97,7 @@
         </select>
 
         <div class="checkbox-group">
-            <b style="color: #d4af37;">Acompanhamentos (Máx 3):</b>
+            <b style="color: #d4af37;">ACOMPANHAMENTOS (MÁX 3):</b>
             <label class="item-check"><input type="checkbox" name="extra" value="Feijao Carioca"> Feijão Carioca</label>
             <label class="item-check"><input type="checkbox" name="extra" value="Feijao Preto"> Feijão Preto</label>
             <label class="item-check"><input type="checkbox" name="extra" value="Legumes ao vapor"> Legumes ao vapor</label>
@@ -75,59 +107,51 @@
         </div>
     </div>
 
-    <textarea id="observacao" placeholder="Observações (ex: sem cebola)"></textarea>
+    <label>OBSERVAÇÕES:</label>
+    <textarea id="observacao" placeholder="Ex: Sem cebola, talher descartável..."></textarea>
 
     <div class="qtd-container">
         <button type="button" class="btn-qtd" onclick="window.mudarQtd(-1)">-</button>
-        <b id="qtd-valor" style="font-size: 22px; color: #d4af37;">1</b>
+        <b id="qtd-valor" style="font-size: 26px; color: #d4af37;">1</b>
         <button type="button" class="btn-qtd" onclick="window.mudarQtd(1)">+</button>
     </div>
 
     <button type="button" class="btn-adicionar" onclick="window.addCarrinho()">ADICIONAR AO PEDIDO</button>
 
     <div id="carrinho">
-        <h3>ITENS ADICIONADOS</h3>
-        <div id="lista-carrinho" style="font-size: 14px; line-height: 1.6;"></div>
+        <h3>MEU CARRINHO</h3>
+        <div id="lista-carrinho" style="font-size: 15px; line-height: 1.6;"></div>
     </div>
 
-    <button type="button" class="btn-enviar" onclick="window.finalizarPedido()">ENVIAR NO WHATSAPP</button>
+    <button type="button" class="btn-enviar" onclick="window.finalizarPedido()">FINALIZAR NO WHATSAPP</button>
 </div>
 
 <script>
-    // Variáveis Globais
     window.itensPedido = [];
     window.contadorQtd = 1;
 
-    // Função de Quantidade
     window.mudarQtd = function(valor) {
         window.contadorQtd += valor;
         if(window.contadorQtd < 1) window.contadorQtd = 1;
         document.getElementById('qtd-valor').innerText = window.contadorQtd;
     };
 
-    // Bloqueio de 3 acompanhamentos
     document.addEventListener('change', function(e) {
         if(e.target.name === 'extra') {
             const selecionados = document.querySelectorAll('input[name="extra"]:checked');
             if(selecionados.length > 3) {
                 e.target.checked = false;
-                alert("Por favor, selecione no máximo 3 acompanhamentos.");
+                alert("Opa! O limite é de 3 acompanhamentos.");
             }
         }
     });
 
-    // Ajuste da Interface para Pratos Únicos
     window.ajustarInterface = function() {
         const tipo = document.getElementById('tipoPrato').value;
         const secao = document.getElementById('secaoOpcoes');
-        if(tipo === "Personalizada") {
-            secao.classList.remove('disabled-section');
-        } else {
-            secao.classList.add('disabled-section');
-        }
+        secao.className = (tipo === "Personalizada") ? "" : "disabled-section";
     };
 
-    // Adicionar ao Carrinho
     window.addCarrinho = function() {
         const tipo = document.getElementById('tipoPrato').value;
         const obs = document.getElementById('observacao').value;
@@ -139,10 +163,10 @@
             const e = Array.from(document.querySelectorAll('input[name="extra"]:checked')).map(i => i.value).join(", ");
             
             if(!p || !c) {
-                alert("Escolha a proteína e o carboidrato antes de adicionar!");
+                alert("Por favor, selecione proteína e carboidrato!");
                 return;
             }
-            descricao = p + " + " + c + " [" + (e || "Sem extras") + "]";
+            descricao = p + " + " + c + " [" + (e || "Sem acompanhamentos") + "]";
         } else {
             descricao = tipo;
         }
@@ -151,47 +175,42 @@
         
         window.itensPedido.push({txt: descricao, q: window.contadorQtd});
         
-        // Atualiza Carrinho na Tela
         const car = document.getElementById('carrinho');
-        const lista = document.getElementById('lista-carrinho');
         car.style.display = 'block';
         
         let html = "";
         window.itensPedido.forEach(item => {
-            html += "<div style='margin-bottom:8px; border-bottom:1px solid #333; padding-bottom:5px;'><b>" + item.q + "x</b> " + item.txt + "</div>";
+            html += <div style="padding: 10px 0; border-bottom: 1px solid #333;"><b>${item.q}x</b> - ${item.txt}</div>;
         });
-        lista.innerHTML = html;
+        document.getElementById('lista-carrinho').innerHTML = html;
         
-        // Limpa campos
         window.contadorQtd = 1;
         document.getElementById('qtd-valor').innerText = "1";
         document.getElementById('observacao').value = "";
         document.querySelectorAll('input[name="extra"]').forEach(i => i.checked = false);
-        alert("Item adicionado!");
+        alert("Marmita adicionada!");
     };
 
-    // Finalizar e enviar
     window.finalizarPedido = function() {
         const cliente = document.getElementById('nome').value;
         const endereco = document.getElementById('endereco').value;
         
         if(!cliente || !endereco || window.itensPedido.length === 0) {
-            alert("Preencha seu nome, endereço e adicione pelo menos uma marmita!");
+            alert("Preencha Nome, Endereço e adicione pelo menos um item!");
             return;
         }
 
         let msg = "NOVO PEDIDO - MARMITARIA DA RE\n\n";
-        msg += "Cliente: " + cliente + "\n";
-        msg += "Endereço: " + endereco + "\n\n";
-        msg += "ITENS:\n";
+        msg += "CLIENTE: " + cliente + "\n";
+        msg += "ENDEREÇO: " + endereco + "\n\n";
+        msg += "PEDIDO:\n";
         
         window.itensPedido.forEach(item => {
-            msg += "• (" + item.q + "x) " + item.txt + "\n";
+            msg += "✅ (" + item.q + "x) " + item.txt + "\n";
         });
 
         const fone = "5585996649509";
-        const link = "https://wa.me/" + fone + "?text=" + encodeURIComponent(msg);
-        window.open(link, '_blank');
+        window.open("https://wa.me/" + fone + "?text=" + encodeURIComponent(msg), '_blank');
     };
 </script>
 
